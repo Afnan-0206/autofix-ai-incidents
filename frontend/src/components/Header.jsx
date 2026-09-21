@@ -6,6 +6,7 @@ import {
   VolumeX,
   Settings,
   Cpu,
+  ExternalLink,
 } from "lucide-react";
 import { isSoundEnabled, toggleSound, playCyberClick } from "./SoundEffects";
 
@@ -251,6 +252,31 @@ export default function Header({
             <Settings size={14} color="#06b6d4" />
             <span>Settings</span>
           </button>
+
+          {/* Vercel Live Demo Link */}
+          <a
+            href="https://autofix-ten-zeta.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open Live Production Deployment on Vercel"
+            style={{
+              background: "rgba(255, 255, 255, 0.05)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+              color: "#f4f4f5",
+              borderRadius: "8px",
+              padding: "6px 11px",
+              display: "flex",
+              alignItems: "center",
+              gap: "5px",
+              fontSize: "12px",
+              fontWeight: "600",
+              textDecoration: "none",
+              transition: "all 0.2s",
+            }}
+          >
+            <ExternalLink size={13} color="#38bdf8" />
+            <span>Live App</span>
+          </a>
         </div>
       </div>
     </header>
