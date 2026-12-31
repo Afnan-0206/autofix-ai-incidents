@@ -220,9 +220,9 @@ export default function App() {
       playAgentStep();
       addLog(
         "RESEARCHER",
-        `Dispatching crawler across live web with ${plan.search_queries?.length || 3} targeted queries...`
+        `Preparing ${plan.search_queries?.length || 0} research queries (${mode === "simulation" ? "simulation" : "live-assisted"})...`
       );
-      searchesCount += (plan.search_queries?.length || 3);
+      searchesCount += (Array.isArray(plan.search_queries) ? plan.search_queries.length : 0);
       setStats((p) => ({ ...p, searches: searchesCount }));
       await sleep(mode === "simulation" ? 1200 : 300);
 
@@ -246,7 +246,7 @@ export default function App() {
       setAgentState("RESEARCHER", "done");
       addLog(
         "RESEARCHER",
-        "✓ Intelligence synthesis complete: Retrieved solutions from documentation & bug trackers",
+        "Research draft ready. Inspect source provenance before relying on findings.",
         "success"
       );
 
@@ -347,7 +347,7 @@ export default function App() {
         };
         setAgentOut("TESTER", testerResult);
         setAgentState("TESTER", "done");
-        addLog("TESTER", "✓ QUALITY GATE APPROVED (Attempt 2) — 98% Confidence", "success");
+        addLog("TESTER", "Example review checklist ready (attempt 2); execute real tests before applying the fix.", "success");
       } else {
         // Direct approval or live validation
         testerResult = {
@@ -356,7 +356,7 @@ export default function App() {
         };
         setAgentOut("TESTER", testerResult);
         setAgentState("TESTER", "done");
-        addLog("TESTER", "✓ QUALITY GATE APPROVED — 98% Confidence", "success");
+        addLog("TESTER", "Example review checklist ready; this is not an executed test result.", "success");
       }
 
       // ─────────────────────────────────────────────────────────────
@@ -391,7 +391,7 @@ export default function App() {
       // ─────────────────────────────────────────────────────────────
       setAgentState("ACTION", "active");
       playAgentStep();
-      addLog("ACTION", "Formatting Slack notification & generating GitHub Pull Request...");
+      addLog("ACTION", "Drafting Slack notification and GitHub issue content...");
       await sleep(mode === "simulation" ? 800 : 200);
 
       let actionResultData;
@@ -411,16 +411,17 @@ export default function App() {
 
       setAgentOut("ACTION", actionResultData);
       setAgentState("ACTION", "done");
-      addLog("ACTION", "✓ Slack Broadcast & GitHub PR staged successfully!", "success");
+      addLog("ACTION", "Slack message and GitHub issue content drafted; not sent by this step.", "success");
 
       // ─────────────────────────────────────────────────────────────
       // COMPLETION & CELEBRATION
       // ─────────────────────────────────────────────────────────────
       const elapsed = Math.round((Date.now() - startRef.current) / 1000);
       setStats({
-        elapsed: elapsed > 0 ? elapsed : 12,
+        elapsed,
         searches: searchesCount,
         retries: retriesCount,
+        runMode: mode === "live" && backendStatus.isConfigured ? "live" : "simulation",
       });
 
       setReport(writerResult.parsed || preset.simulation.report);
@@ -429,7 +430,7 @@ export default function App() {
 
       addLog(
         "MANAGER",
-        `🎉 INCIDENT REMEDIATION COMPLETED: Resolved in ${elapsed}s • ${searchesCount} Web Searches • ${retriesCount} Self-Corrections`,
+        `Investigation draft ready in ${elapsed}s • ${searchesCount} planned research queries • ${retriesCount} correction cycles — engineer review required`,
         "success"
       );
 

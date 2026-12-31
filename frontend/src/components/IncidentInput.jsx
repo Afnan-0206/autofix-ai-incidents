@@ -229,23 +229,18 @@ export default function IncidentInput({
                 ? "not-allowed"
                 : "pointer",
             background: isDone
-              ? "linear-gradient(135deg, #10b981 0%, #059669 100%)"
+              ? "#28674e"
               : isError
-              ? "linear-gradient(135deg, #f43f5e 0%, #be123c 100%)"
-              : "linear-gradient(135deg, #06b6d4 0%, #6366f1 60%, #8b5cf6 100%)",
-            color: "#ffffff",
+              ? "#9b303e"
+              : "#e5cf9f",
+            color: isDone || isError ? "#ffffff" : "#252218",
             fontSize: "14px",
             fontWeight: "700",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             gap: "9px",
-            boxShadow:
-              isExecuting || (!errorInput.trim() && !isDone && !isError)
-                ? "none"
-                : isDone
-                ? "0 4px 20px rgba(16, 185, 129, 0.4)"
-                : "0 4px 20px rgba(6, 182, 212, 0.4)",
+            boxShadow: "none",
             opacity: !errorInput.trim() && !isDone && !isError ? 0.45 : 1,
             transition: "all 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
@@ -253,12 +248,12 @@ export default function IncidentInput({
           {isExecuting ? (
             <>
               <Radio size={17} className="animate-spin" style={{ animation: "radarSweep 1.5s linear infinite" }} />
-              <span>Neural Agents Diagnosing & Resolving Incident...</span>
+              <span>Investigating and drafting recommendations…</span>
             </>
           ) : isDone ? (
             <>
               <CheckCircle size={17} />
-              <span>Incident Resolved — Run Another Scenario</span>
+              <span>Draft ready — Run another scenario</span>
             </>
           ) : isError ? (
             <>
@@ -267,8 +262,8 @@ export default function IncidentInput({
             </>
           ) : (
             <>
-              <Play size={17} fill="#ffffff" />
-              <span>Dispatch AutoFix AI Pipeline</span>
+              <Play size={17} aria-hidden="true" />
+              <span>Start investigation</span>
             </>
           )}
         </button>

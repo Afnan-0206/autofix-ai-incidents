@@ -1,204 +1,69 @@
-# 🤖 AutoFix AI — Autonomous DevOps Incident Response Agent
+# AutoFix AI
 
-> A multi-agent AI command center that automatically ingests incidents, plans investigations, conducts web searches, validates fixes with self-correction, and dispatches remediation artifacts — in under 2 minutes vs 45+ minutes manually.
+An incident-investigation workspace for developers and operations teams. Enter an error log or choose a sample incident, follow a six-stage investigation, and review the suggested code fix before deciding what to do next.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://autofix-ten-zeta.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Afnan-0206/autofix-ai-incidents)
-[![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Tailwind%20%7C%20TS-blue?style=for-the-badge&logo=react)](https://autofix-ten-zeta.vercel.app/)
-[![Node.js](https://img.shields.io/badge/Backend-Node.js%20Express-green?style=for-the-badge&logo=node.js)](https://github.com/Afnan-0206/autofix-ai-incidents)
+## What you can do
 
----
+- Enter an incident or select a built-in example without a live AI account.
+- Follow the manager, researcher, analyst, tester, writer and action stages in the incident timeline.
+- Review findings, proposed code changes, verification recommendations and generated incident artifacts.
+- Explore agent activity in the interactive observability dashboard.
+- Configure a backend AI provider for live reasoning instead of the built-in simulation.
+- Configure optional Slack and GitHub integrations for dispatching notifications or creating issues; these are real external actions when configured.
 
-## 🌐 Live Deployment
+AutoFix AI offers **recommendations**, not a guarantee that a proposed patch is correct or safe. Simulation data is distinct from live investigation. The app does not itself execute or deploy proposed code fixes.
 
-🚀 **Production Web App:** [https://autofix-ten-zeta.vercel.app/](https://autofix-ten-zeta.vercel.app/)
+## Get running
 
-Access the live incident response command center and the interactive agent observability grid directly in your browser with zero setup required.
+Requires Node.js 18+ and npm.
 
----
-
-## 🏗️ Project Structure
-
-```
-autofix-ai/                     ← root (repository root)
-├── package.json                ← runs both servers with concurrently
-├── .gitignore
-├── README.md                   ← project documentation & guide
-│
-├── backend/                    ← Node.js Express server (port 3001)
-│   ├── package.json
-│   ├── index.js                ← multi-provider AI proxy (Anthropic, Gemini, OpenAI, Groq)
-│   ├── .env.example            ← configuration template
-│   └── .env                    ← private API keys (never committed)
-│
-└── frontend/                   ← React + Tailwind + TypeScript UI (port 3000)
-    ├── package.json
-    ├── components.json         ← shadcn/ui configuration
-    ├── tsconfig.json           ← TypeScript configuration
-    ├── public/
-    │   └── index.html
-    └── src/
-        ├── index.js            ← React entry point
-        ├── index.css           ← Pure dark black design system & Tailwind tokens
-        ├── App.jsx             ← Incident Command Pipeline & View Switcher
-        ├── components/
-        │   ├── Header.jsx              ← Status HUD, telemetry & Live Demo link
-        │   ├── PipelineVisualizer.jsx  ← Autonomous multi-agent pipeline visualizer
-        │   ├── IncidentInput.jsx       ← Ingestion console & webhook simulation
-        │   ├── AgentActivityStream.jsx ← High-speed terminal log feed
-        │   ├── AgentCardsGrid.jsx      ← Multi-agent reasoning cards
-        │   ├── ResolutionHub.jsx       ← Interactive code diff, checklist & dispatch
-        │   ├── AnalyticsHUD.jsx        ← MTTR metrics & cost-savings tracker
-        │   ├── SettingsModal.jsx       ← Dynamic AI provider configuration
-        │   ├── WidgetDashboard.tsx     ← Agent observability dashboard
-        │   ├── demo.tsx                ← Full draggable grid demo component
-        │   └── ui/
-        │       └── draggable-widget-grid.tsx ← Tiled, draggable/reorderable grid engine
-        └── lib/
-            └── utils.ts        ← shadcn cn() helper utility
-```
-
----
-
-## ⚡ Quick Start — Local Setup
-
-### Step 1 — Verify Node.js 18+
-
-```bash
-node --version
-# Should print v18.x.x or higher
-```
-
-### Step 2 — Install All Dependencies
-
-From the repository root, run:
-
-```bash
+```sh
 npm run setup
-```
-
-This installs packages for root, backend, and frontend in one step.
-
----
-
-### Step 3 — (Optional) Add Your AI API Keys
-
-AutoFix AI includes a **full autonomous simulation engine** with pre-baked incident traces that works offline out of the box.
-
-To enable live generative agent reasoning:
-```bash
-cp backend/.env.example backend/.env
-```
-
-Open `backend/.env` and add your preferred provider key (Anthropic, Gemini, OpenAI, or Groq):
-```env
-# Choose any provider:
-GEMINI_API_KEY=your-gemini-key
-# or
-ANTHROPIC_API_KEY=sk-ant-your-key
-# or
-OPENAI_API_KEY=sk-your-openai-key
-```
-
----
-
-### Step 4 — Run Local Dev Environment
-
-```bash
 npm start
 ```
 
-Starts both servers simultaneously:
-- **Backend API:** [http://localhost:3001](http://localhost:3001)
-- **Frontend App:** [http://localhost:3000](http://localhost:3000)
-- **Live Vercel Production:** [https://autofix-ten-zeta.vercel.app/](https://autofix-ten-zeta.vercel.app/)
+The React interface runs at **http://localhost:3000** and the Express backend at **http://localhost:3001**. Start in simulation mode and select a sample incident.
 
----
+### Optional live AI
 
-## 🧠 Autonomous Multi-Agent Pipeline
+Copy [backend/.env.example](backend/.env.example) to `backend/.env` and fill in one supported provider key (Groq, Anthropic, OpenAI or Gemini). Keep credentials server-side and out of git. Configure Slack or GitHub only in a trusted local environment if you intend to test those integrations; do not expose credential-backed endpoints publicly without access control.
 
-```
-Incident Input (Raw Error / Webhook)
-       │
-       ▼
-[1. Manager Agent]     → Analyzes error, forms structured plan (JSON)
-       │
-       ▼
-[2. Researcher Agent]  → Real-time web queries (StackOverflow, GitHub Issues, Docs)
-       │
-       ▼
-[3. Analyst Agent]     → Synthesizes research, writes targeted fix
-       │
-       ▼
-[4. Tester Agent]      → Quality gate verification
-       │
-       ├── REJECTED?  → Automatic Self-Correction Loop (Researcher + Analyst Retry)
-       │
-       ▼ PASSED
-[5. Writer Agent]      → Formulates RCA, verification checklist & code diff
-       │
-       ▼
-[6. Action Agent]      → Stages PR, generates Slack alert & team notifications
-```
+## How it works
 
----
+| Stage | Output |
+| --- | --- |
+| Manager | Investigation plan |
+| Researcher | Supporting information |
+| Analyst | Proposed remediation |
+| Tester | Review and potential retry |
+| Writer | Incident summary and artifacts |
+| Action | Suggested or configured dispatch |
 
-## 📊 Draggable Observability Dashboard
+- **Frontend:** React, Tailwind, TypeScript and Motion. See [frontend/src/App.jsx](frontend/src/App.jsx), [components](frontend/src/components/) and [incident presets](frontend/src/data/incidentPresets.js).
+- **Backend:** Express API, multi-provider [LLM dispatcher](backend/services/llmDispatcher.js), [web search helper](backend/services/webSearchService.js) and [integration routes](backend/index.js).
 
-AutoFix AI features a draggable, responsive widget grid powered by Motion:
-- **Runs Today** — Heatmap of incident remediation throughput
-- **System Status** — 30-day operational uptime and health
-- **Total Cost** — Real-time compute and LLM expenditure
-- **Error Breakdown** — Timeout, rate-limit, and tool-call categorizations
-- **Recent Traces** — Sub-second latency distributions & agent execution times
-- **Eval Scores** — Faithfulness, Relevancy, and Correctness metrics
-- **Tool Calls** — Web search, code interpreter, and doc retrieval counts
-- **Token Usage by Model** — Multi-model consumption tracking
+## API overview
 
----
+- `GET /health`: configuration and service health.
+- `POST /api/chat`: server-side provider completion.
+- `POST /api/search`: research queries.
+- `POST /api/slack`: simulated or configured message dispatch.
+- `POST /api/github-issue`: simulated or configured issue creation.
 
-## 🔒 Security Architecture
+## Check a change
 
-```
-Browser / Frontend
-       │
-       │  POST /api/chat  (No API keys exposed)
-       ▼
-Backend Express Proxy  ← API keys live securely in backend/.env
-       │
-       │  Authorized headers attached
-       ▼
-AI Provider (Anthropic / Gemini / OpenAI / Groq)
+```sh
+npm run build
+npm run test --prefix frontend -- --watchAll=false
 ```
 
----
+The test command is provided by the frontend tooling; a complete automated test suite is not yet established. Keep credentials absent when performing a simulated smoke test: choose an incident, run the pipeline, inspect the proposed resolution and open the observability dashboard. Only enable live dispatch with explicit intent.
 
-## 🎯 Demo & Verification
+## Limits and next steps
 
-1. Open [https://autofix-ten-zeta.vercel.app/](https://autofix-ten-zeta.vercel.app/) or [http://localhost:3000](http://localhost:3000).
-2. Select an incident preset (e.g. *PostgreSQL Connection Pool Exhaustion*, *Kubernetes OOMKilled*, *Stripe Webhook Signature Verification*, *Redis Cache Stampede*).
-3. Click **Execute Remediation Pipeline**.
-4. Observe real-time agent coordination, high-speed terminal telemetry, and multi-agent artifact cards.
-5. Switch tabs to **Agent Observability Grid** to interact with the draggable layout.
-6. Inspect the generated resolution with unified code diff, checklist, and team dispatch alerts.
+- The built-in simulator illustrates the workflow; simulated results are not independently validated evidence.
+- Live provider availability and search results depend on configuration and external services.
+- Estimated manual effort or downtime costs must not be interpreted as measured customer outcomes.
+- Proposed fixes need an engineer's review and real tests before deployment.
 
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| **Live App** | [Vercel Deployment](https://autofix-ten-zeta.vercel.app/) |
-| **Frontend** | React 18, Tailwind CSS v4, TypeScript, Motion |
-| **Design System** | Pure Dark Obsidian (#000000), Curated Palettes, Zero Halos |
-| **Backend** | Node.js Express, CORS, Multi-Provider LLM Proxy |
-| **Component Engine** | shadcn/ui structure (`/components/ui`, `components.json`) |
-| **Icons & Audio** | Lucide React, Web Audio Synthesizer |
-| **Automation** | Concurrently multi-process orchestrator |
-
----
-
-## 📄 License & Attribution
-
-Developed with ❤️ for Autonomous DevOps Incident Command.  
-Live production app: [https://autofix-ten-zeta.vercel.app/](https://autofix-ten-zeta.vercel.app/)
+[Research provenance and validation roadmap](https://github.com/Afnan-0206/autofix-ai-incidents/issues/1).

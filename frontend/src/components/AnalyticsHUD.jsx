@@ -1,116 +1,80 @@
 import React from "react";
-import { Clock, DollarSign, Search, CheckCircle, TrendingUp } from "lucide-react";
+import { Clock, Search, Repeat, ClipboardCheck } from "lucide-react";
 
-export default function AnalyticsHUD({ stats, isDone }) {
+function metricValue(value, suffix = "") {
+  return Number.isFinite(value) && value >= 0 ? `${value}${suffix}` : "Not recorded";
+}
+
+export default function AnalyticsHUD({ stats = {}, isDone }) {
   if (!isDone) return null;
 
-  const elapsedSec = stats.elapsed || 12;
-  const timeSavedMin = 45; // average DevOps manual MTTR vs AutoFix AI
-  const costPrevented = Math.round((timeSavedMin / 60) * 5400); // estimated $5,400/hr downtime
-
+  const isLive = stats.runMode === "live";
+  const modeLabel = isLive ? "Live-assisted run" : "Simulation run";
   const cards = [
     {
-      label: "MTTR RESOLUTION TIME",
-      val: `${elapsedSec}s`,
-      sub: `vs ~45-60 min manual debugging`,
-      icon: Clock,
-      color: "#06b6d4",
-      glow: "rgba(6, 182, 212, 0.2)",
+      label: "Pipeline duration",
+      value: metricValue(stats.elapsed, " s"),
+      description: "Elapsed investigation time in this app.",
+      Icon: Clock,
     },
     {
-      label: "ENGINEERING TIME SAVED",
-      val: `~${timeSavedMin} min`,
-      sub: "autonomous resolution pipeline",
-      icon: TrendingUp,
-      color: "#10b981",
-      glow: "rgba(16, 185, 129, 0.2)",
+      label: "Research queries",
+      value: metricValue(stats.searches),
+      description: "Queries planned across investigation passes, not verified sources.",
+      Icon: Search,
     },
     {
-      label: "EST. DOWNTIME COST SAVED",
-      val: `$${costPrevented.toLocaleString()}`,
-      sub: "based on enterprise SLA metrics",
-      icon: DollarSign,
-      color: "#f59e0b",
-      glow: "rgba(245, 158, 11, 0.2)",
+      label: "Correction cycles",
+      value: metricValue(stats.retries),
+      description: "Retries recorded by the pipeline.",
+      Icon: Repeat,
     },
     {
-      label: "WEB SEARCHES EXECUTED",
-      val: stats.searches || 3,
-      sub: "live documentation & bug solutions",
-      icon: Search,
-      color: "#8b5cf6",
-      glow: "rgba(139, 92, 246, 0.2)",
-    },
-    {
-      label: "QUALITY GATES PASSED",
-      val: stats.retries > 0 ? `Pass (${stats.retries}↺)` : "100% Pass",
-      sub: "strict tester verification protocol",
-      icon: CheckCircle,
-      color: "#ec4899",
-      glow: "rgba(236, 72, 153, 0.2)",
+      label: "Fix status",
+      value: "Suggested",
+      description: "Review the candidate fix and run your own tests.",
+      Icon: ClipboardCheck,
     },
   ];
 
   return (
-    <div
-      className="animate-fade-in-rise"
+    <section
+      aria-label="Investigation summary"
       style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-        gap: "12px",
         marginBottom: "18px",
+        border: "1px solid #d7d6d0",
+        borderRadius: "12px",
+        background: "#f6f5f0",
+        color: "#24251f",
+        padding: "18px",
       }}
     >
-      {cards.map((c, i) => {
-        const Icon = c.icon;
-        return (
-          <div
-            key={i}
-            className="glass-panel"
-            style={{
-              padding: "14px 16px",
-              background: "#09090b",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
-              boxShadow: "none",
-              display: "flex",
-              flexDirection: "column",
-              gap: "4px",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span
-                style={{
-                  fontSize: "10px",
-                  fontWeight: "700",
-                  letterSpacing: "1px",
-                  color: "var(--text-muted)",
-                  fontFamily: "var(--font-mono)",
-                }}
-              >
-                {c.label}
-              </span>
-              <Icon size={15} color={c.color} />
-            </div>
-
-            <div
-              style={{
-                fontSize: "22px",
-                fontWeight: "800",
-                color: c.color,
-                fontFamily: "var(--font-mono)",
-                letterSpacing: "-0.5px",
-                marginTop: "2px",
-              }}
-            >
-              {c.val}
-            </div>
-
-            <div style={{ fontSize: "10.5px", color: "var(--text-secondary)" }}>
-              {c.sub}
-            </div>
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "14px" }}>
+        <div>
+          <h2 style={{ margin: "0 0 4px", fontSize: "18px", fontWeight: 750, letterSpacing: "-0.02em" }}>Investigation summary</h2>
+          <p style={{ margin: 0, color: "#575b50", fontSize: "13px", lineHeight: 1.5 }}>
+            The pipeline produced a draft resolution. No production change or downtime saving has been verified.
+          </p>
+        </div>
+        <span style={{ color: "#58401a", background: "#f5e6c7", border: "1px solid #dbc99c", padding: "5px 10px", borderRadius: "6px", fontSize: "12px", fontWeight: 650 }}>
+          {modeLabel}
+        </span>
+      </div>
+      <dl style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "10px", margin: 0 }}>
+        {cards.map(({ label, value, description, Icon }) => (
+          <div key={label} style={{ minWidth: 0, background: "#fff", border: "1px solid #dddcd5", borderRadius: "8px", padding: "12px", display: "grid", gap: "4px" }}>
+            <dt style={{ display: "flex", alignItems: "center", gap: "6px", color: "#575b50", fontSize: "12px", fontWeight: 650 }}>
+              <Icon size={15} aria-hidden="true" style={{ color: "#72561b", flexShrink: 0 }} />
+              {label}
+            </dt>
+            <dd style={{ margin: 0, fontWeight: 750, fontSize: "21px", lineHeight: 1.2, overflowWrap: "anywhere", fontVariantNumeric: "tabular-nums" }}>{value}</dd>
+            <dd style={{ margin: 0, fontSize: "12px", lineHeight: 1.45, color: "#575b50" }}>{description}</dd>
           </div>
-        );
-      })}
-    </div>
+        ))}
+      </dl>
+      <p style={{ margin: "12px 0 0", color: "#575b50", fontSize: "12px", lineHeight: 1.5 }}>
+        {isLive ? "Live-assisted reasoning may include fallback or example data. The tester output is a review aid, not an executed test result." : "Demo metrics describe the simulated workflow, not live research or remediation."}
+      </p>
+    </section>
   );
 }

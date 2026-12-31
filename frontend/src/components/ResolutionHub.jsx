@@ -177,7 +177,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
               }}
             >
               <ShieldCheck size={14} />
-              <span>INCIDENT POST-MORTEM & RESOLUTION HUB</span>
+              <span>DRAFT INCIDENT REPORT & PROPOSED FIX</span>
             </div>
             <h2
               style={{
@@ -218,7 +218,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
                 fontSize: "11px",
               }}
             >
-              ✓ MTTR: {report.estimated_resolution_time || "< 1.5 min"}
+              Suggested effort: {report.estimated_resolution_time || "not provided"}
             </span>
 
             {/* Export Markdown Button */}
