@@ -1,5 +1,4 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
-import confetti from "canvas-confetti";
 
 // Components
 import Header from "./components/Header";
@@ -397,7 +396,7 @@ export default function App() {
       if (mode === "live" && backendStatus.isConfigured) {
         actionResultData = await callBackendChat({
           system:
-            "You are the Action Agent in AutoFix AI. Return ONLY JSON: { slack_message, email_subject, actions_taken: [], github_pr_title, github_pr_body, escalation_required: false, incident_closed: true }",
+            "You are the Action Agent in AutoFix AI. Return ONLY JSON: { slack_message, email_subject, actions_taken: [], github_pr_title, github_pr_body, escalation_required: false, incident_closed: false }",
           prompt: `Generate notifications for:\n${JSON.stringify(writerResult.parsed)}`,
           jsonMode: true,
         });
@@ -435,15 +434,6 @@ export default function App() {
 
       playSuccessChime();
 
-      // Confetti burst
-      try {
-        confetti({
-          particleCount: 65,
-          spread: 70,
-          origin: { y: 0.65 },
-          colors: ["#06b6d4", "#6366f1", "#10b981", "#f59e0b"],
-        });
-      } catch (_) {}
     } catch (err) {
       console.error(err);
       setGlobalError(err.message);
@@ -460,6 +450,7 @@ export default function App() {
 
   return (
     <div
+      className="investigation-shell"
       style={{
         maxWidth: "1380px",
         margin: "0 auto",
@@ -482,6 +473,7 @@ export default function App() {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap",
           marginBottom: "18px",
           padding: "6px 10px",
           background: "#09090b",
@@ -489,7 +481,7 @@ export default function App() {
           borderRadius: "12px",
         }}
       >
-        <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
           <button
             onClick={() => {
               playCyberClick();
@@ -612,9 +604,10 @@ export default function App() {
 
           {/* ── INPUT & TELEMETRY STREAM GRID ─────────────────────────── */}
           <div
+            className="investigation-input-grid"
             style={{
               display: "grid",
-              gridTemplateColumns: "1.05fr 0.95fr",
+              gridTemplateColumns: "minmax(0, 1.05fr) minmax(0, 0.95fr)",
               gap: "16px",
               marginBottom: "18px",
             }}
@@ -646,8 +639,8 @@ export default function App() {
             <ResolutionHub
               report={report}
               action={actionResult}
-              faultyCode={currentPreset?.faultyCode || ""}
-              fixedCode={currentPreset?.fixedCode || report.fixed_code || ""}
+              faultyCode={stats.runMode === "simulation" || currentPreset?.rawError.trim() === errorInput.trim() ? currentPreset?.faultyCode || "" : ""}
+              fixedCode={stats.runMode === "simulation" ? currentPreset?.fixedCode || report.fixed_code || "" : report.fixed_code || ""}
               presetTitle={currentPreset?.label || ""}
               onSendSlack={handleSendSlack}
             />
