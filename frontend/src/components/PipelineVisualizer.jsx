@@ -120,7 +120,7 @@ export default function PipelineVisualizer({
               fontFamily: "var(--font-mono)",
             }}
           >
-            Autonomous 6-Agent Neural Pipeline
+            Six-agent investigation workflow
           </span>
 
           {isExecuting && (
@@ -149,7 +149,7 @@ export default function PipelineVisualizer({
               }}
             >
               <Check size={11} />
-              ALL GATES PASSED
+              DRAFT READY
             </span>
           )}
         </div>
@@ -177,7 +177,7 @@ export default function PipelineVisualizer({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(6, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 100px), 1fr))",
           gap: "12px",
           position: "relative",
         }}
