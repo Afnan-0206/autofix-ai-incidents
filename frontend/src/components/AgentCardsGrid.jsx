@@ -48,7 +48,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
           gap: "12px",
         }}
       >
@@ -70,7 +70,8 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                 display: "flex",
                 flexDirection: "column",
                 gap: "10px",
-                background: "rgba(10, 16, 30, 0.8)",
+                background: "var(--bg-card)",
+                minWidth: 0,
               }}
             >
               {/* Card Header */}
@@ -234,7 +235,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                           }}
                         >
                           <Check size={16} strokeWidth={3} />
-                          <span>APPROVED</span>
+                          <span>EXAMPLE REVIEW</span>
                         </div>
                       ) : (
                         <div
@@ -254,13 +255,14 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                     </div>
 
                     <span style={{ fontSize: "10.5px", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>
-                      Quality Score: {p.confidence ?? 94}%
+                      Example estimate: {p.confidence ?? "N/A"}%
                     </span>
                   </div>
 
                   {p.validation_summary && (
                     <div style={{ fontSize: "11px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
                       {p.validation_summary}
+                      <p>Illustrative checklist only; no tests executed.</p>
                     </div>
                   )}
 
