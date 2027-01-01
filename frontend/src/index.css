@@ -264,3 +264,12 @@ pre, code, .font-mono {
 .diff-context {
   color: #94a3b8;
 }
+/* Keep investigation evidence and review controls inside the viewport. */
+.investigation-input-grid > * { min-width: 0; }
+.incident-scenario-select { max-width: 100%; min-width: 0; }
+@media (max-width: 760px) {
+  .investigation-shell { padding: 12px 14px 32px !important; }
+  .investigation-input-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .candidate-code-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .resolution-content { padding: 14px !important; }
+}
