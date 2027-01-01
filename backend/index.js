@@ -74,12 +74,12 @@ app.post("/api/search", async (req, res) => {
     const combined = resultsArrays.flat();
 
     const formattedText = combined
-      .map((r, i) => `[Result ${i + 1}] Source: ${r.source}\nQuery: ${r.query}\nSnippet: ${r.snippet}`)
+      .map((r, i) => `[Result ${i + 1}] Provenance: ${r.provenance}\nTitle: ${r.title}\nURL: ${r.url || "none"}\nRetrieved at: ${r.retrievedAt}\nQuery: ${r.query}\nSnippet: ${r.snippet || "none"}\nLimitation: ${r.limitation}`)
       .join("\n\n");
 
     res.json({
       success: true,
-      count: combined.length,
+      count: combined.filter(r => r.provenance === "live").length,
       results: combined,
       formattedText,
     });
