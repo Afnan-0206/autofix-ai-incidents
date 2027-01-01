@@ -39,7 +39,7 @@ export default function IncidentInput({
   };
 
   return (
-    <div className="glass-panel" style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: "12px" }}>
+    <div className="glass-panel" style={{ minWidth: 0, padding: "16px 18px", display: "flex", flexDirection: "column", gap: "12px" }}>
       {/* Console Header */}
       <div
         style={{
@@ -72,8 +72,8 @@ export default function IncidentInput({
         </div>
 
         {/* Preset Selector */}
-        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <select
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", minWidth: 0, maxWidth: "100%" }}>
+          <select className="incident-scenario-select"
             value={selectedPresetId}
             onChange={(e) => handlePresetSelect(e.target.value)}
             disabled={isExecuting}
