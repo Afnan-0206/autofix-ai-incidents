@@ -1,3 +1,4 @@
+import EvidenceList from "./EvidenceList";
 import React, { useState } from "react";
 import {
   CheckCircle,
@@ -79,10 +80,19 @@ ${report.root_cause || ""}
 ## Solution Strategy
 ${report.solution || ""}
 
-## Validated Code Patch
+## Candidate Code Patch (not executed)
 \`\`\`
 ${fixedCode || report.fixed_code || ""}
 \`\`\`
+
+## Research evidence
+${(report.evidence || []).map(e => [
+  "- Provenance: " + e.provenance + " | " + e.title,
+  "  URL: " + (e.url || "No external URL"),
+  "  Retrieved: " + (e.retrievedAt || "Not applicable"),
+  "  Limitation: " + e.limitation,
+  "  Snippet: " + (e.snippet || "None")
+].join("\n")).join("\n") || "No source retrieved. Proposed fix remains unverified."}
 
 ## Prevention Guidelines
 ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
@@ -308,6 +318,8 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
           </div>
         )}
 
+        <EvidenceList evidence={report.evidence} />
+
         {/* TAB 2: ROOT CAUSE & ARCHITECTURE */}
         {activeTab === "root" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -324,7 +336,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
                 EXECUTIVE INCIDENT SUMMARY
               </h3>
               <p style={{ fontSize: "13px", color: "#f1f5f9", lineHeight: 1.6, margin: 0 }}>
-                {report.summary || "Complete incident diagnosis and remediation verified."}
+                {report.summary || "Draft diagnosis; engineer verification required."}
               </p>
             </div>
 
