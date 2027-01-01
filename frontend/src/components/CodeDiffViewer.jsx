@@ -87,7 +87,7 @@ export default function CodeDiffViewer({
         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
           <FileDiff size={15} color="var(--accent-cyan)" />
           <span style={{ fontSize: "12px", fontWeight: "700", fontFamily: "var(--font-mono)", color: "#f1f5f9" }}>
-            Production Code Diff Inspector
+            Candidate code diff
           </span>
           <span
             style={{
@@ -99,7 +99,7 @@ export default function CodeDiffViewer({
               fontFamily: "var(--font-mono)",
             }}
           >
-            VALIDATED_PATCH
+            NOT EXECUTED
           </span>
         </div>
 
@@ -227,7 +227,7 @@ export default function CodeDiffViewer({
 
       {/* Code Display Area */}
       {viewMode === "side-by-side" ? (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", borderTop: "1px solid var(--border-subtle)" }}>
+        <div className="candidate-code-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", borderTop: "1px solid var(--border-subtle)" }}>
           {/* Left: Faulty Code */}
           <div style={{ borderRight: "1px solid var(--border-subtle)", overflowX: "auto" }}>
             <div
@@ -282,7 +282,7 @@ export default function CodeDiffViewer({
                 gap: "5px",
               }}
             >
-              <span>CORRECTED PRODUCTION RESOLUTION (VALIDATED)</span>
+              <span>PROPOSED CORRECTION (NOT EXECUTED)</span>
             </div>
             <div style={{ padding: "10px 0", fontFamily: "var(--font-mono)", fontSize: "11.5px", lineHeight: 1.6 }}>
               {fixedLines.map((line, idx) => (
