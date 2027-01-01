@@ -137,7 +137,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
     : typeof report.solution === "string"
     ? report.solution.split("\n").filter((s) => s.trim().length > 0)
     : [
-        "Apply validated code patch into target repository branch",
+        "Review and test candidate patch on a separate branch",
         "Execute local unit and regression integration tests",
         "Deploy change via CI/CD canary deployment pipeline",
         "Verify telemetry metrics return to healthy baseline",
@@ -306,7 +306,8 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
       </div>
 
       {/* Tab Panels */}
-      <div style={{ padding: "20px 22px" }}>
+      <div className="resolution-content" style={{ padding: "20px 22px" }}>
+        <div style={{ marginBottom: "16px" }}><EvidenceList evidence={report.evidence} /></div>
         {/* TAB 1: CODE DIFF & PATCH */}
         {activeTab === "diff" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -317,8 +318,6 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
             />
           </div>
         )}
-
-        <EvidenceList evidence={report.evidence} />
 
         {/* TAB 2: ROOT CAUSE & ARCHITECTURE */}
         {activeTab === "root" && (
