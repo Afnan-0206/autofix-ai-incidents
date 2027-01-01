@@ -1,3 +1,4 @@
+import EvidenceList from "./EvidenceList";
 import React, { useState } from "react";
 import {
   CheckCircle,
@@ -79,10 +80,19 @@ ${report.root_cause || ""}
 ## Solution Strategy
 ${report.solution || ""}
 
-## Validated Code Patch
+## Candidate Code Patch (not executed)
 \`\`\`
 ${fixedCode || report.fixed_code || ""}
 \`\`\`
+
+## Research evidence
+${(report.evidence || []).map(e => [
+  "- Provenance: " + e.provenance + " | " + e.title,
+  "  URL: " + (e.url || "No external URL"),
+  "  Retrieved: " + (e.retrievedAt || "Not applicable"),
+  "  Limitation: " + e.limitation,
+  "  Snippet: " + (e.snippet || "None")
+].join("\n")).join("\n") || "No source retrieved. Proposed fix remains unverified."}
 
 ## Prevention Guidelines
 ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
@@ -127,7 +137,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
     : typeof report.solution === "string"
     ? report.solution.split("\n").filter((s) => s.trim().length > 0)
     : [
-        "Apply validated code patch into target repository branch",
+        "Review and test candidate patch on a separate branch",
         "Execute local unit and regression integration tests",
         "Deploy change via CI/CD canary deployment pipeline",
         "Verify telemetry metrics return to healthy baseline",
@@ -296,7 +306,8 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
       </div>
 
       {/* Tab Panels */}
-      <div style={{ padding: "20px 22px" }}>
+      <div className="resolution-content" style={{ padding: "20px 22px" }}>
+        <div style={{ marginBottom: "16px" }}><EvidenceList evidence={report.evidence} /></div>
         {/* TAB 1: CODE DIFF & PATCH */}
         {activeTab === "diff" && (
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -324,7 +335,7 @@ ${(report.prevention_tips || []).map((t) => `- ${t}`).join("\n")}
                 EXECUTIVE INCIDENT SUMMARY
               </h3>
               <p style={{ fontSize: "13px", color: "#f1f5f9", lineHeight: 1.6, margin: 0 }}>
-                {report.summary || "Complete incident diagnosis and remediation verified."}
+                {report.summary || "Draft diagnosis; engineer verification required."}
               </p>
             </div>
 

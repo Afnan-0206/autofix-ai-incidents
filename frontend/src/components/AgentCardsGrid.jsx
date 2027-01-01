@@ -1,5 +1,6 @@
 import React from "react";
-import { Globe, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
+import EvidenceList from "./EvidenceList";
 import { PIPELINE_AGENTS } from "./PipelineVisualizer";
 
 export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) {
@@ -27,7 +28,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
               fontFamily: "var(--font-mono)",
             }}
           >
-            Neural Agent Intelligence Artifacts
+            Investigation outputs
           </span>
           <span
             style={{
@@ -47,7 +48,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
           gap: "12px",
         }}
       >
@@ -69,7 +70,8 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                 display: "flex",
                 flexDirection: "column",
                 gap: "10px",
-                background: "rgba(10, 16, 30, 0.8)",
+                background: "var(--bg-card)",
+                minWidth: 0,
               }}
             >
               {/* Card Header */}
@@ -171,31 +173,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
               )}
 
               {/* 2. RESEARCHER AGENT */}
-              {agent.id === "RESEARCHER" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <div
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      color: "#94a3b8",
-                      background: "rgba(0, 0, 0, 0.35)",
-                      padding: "8px 10px",
-                      borderRadius: "6px",
-                      border: "1px solid var(--border-subtle)",
-                      maxHeight: "95px",
-                      overflowY: "auto",
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {out.raw ? out.raw.slice(0, 260) : "Gathering documentation & bug tracker threads..."}
-                    {out.raw?.length > 260 ? "..." : ""}
-                  </div>
-                  <div style={{ fontSize: "10.5px", color: "var(--accent-cyan)", display: "flex", alignItems: "center", gap: "4px" }}>
-                    <Globe size={12} />
-                    <span>Cross-referenced official documentation & peer-reviewed resolutions</span>
-                  </div>
-                </div>
-              )}
+              {agent.id === "RESEARCHER" && <EvidenceList evidence={out.evidence} compact />}
 
               {/* 3. ANALYST AGENT */}
               {agent.id === "ANALYST" && p && (
@@ -203,9 +181,9 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                   {/* Confidence Bar */}
                   <div>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", marginBottom: "4px" }}>
-                      <span style={{ color: "var(--text-muted)" }}>Confidence Score:</span>
+                      <span style={{ color: "var(--text-muted)" }}>Model estimate (not verified):</span>
                       <strong style={{ color: agent.color, fontFamily: "var(--font-mono)" }}>
-                        {p.confidence ?? 95}%
+                        {p.confidence == null ? "Not provided" : `${p.confidence}%`}
                       </strong>
                     </div>
                     <div
@@ -218,7 +196,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                     >
                       <div
                         style={{
-                          width: `${p.confidence || 90}%`,
+                          width: `${p.confidence || 0}%`,
                           height: "100%",
                           background: `linear-gradient(90deg, #6366f1, #8b5cf6)`,
                           borderRadius: "3px",
@@ -238,6 +216,8 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                 </div>
               )}
 
+              {agent.id === "ANALYST" && <EvidenceList evidence={out.evidence} compact />}
+
               {/* 4. TESTER AGENT */}
               {agent.id === "TESTER" && p && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -255,7 +235,7 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                           }}
                         >
                           <Check size={16} strokeWidth={3} />
-                          <span>APPROVED</span>
+                          <span>EXAMPLE REVIEW</span>
                         </div>
                       ) : (
                         <div
@@ -275,13 +255,14 @@ export default function AgentCardsGrid({ agentOutputs = {}, agentStatus = {} }) 
                     </div>
 
                     <span style={{ fontSize: "10.5px", fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}>
-                      Quality Score: {p.confidence ?? 94}%
+                      Example estimate: {p.confidence ?? "N/A"}%
                     </span>
                   </div>
 
                   {p.validation_summary && (
                     <div style={{ fontSize: "11px", color: "var(--text-secondary)", lineHeight: 1.45 }}>
                       {p.validation_summary}
+                      <p>Illustrative checklist only; no tests executed.</p>
                     </div>
                   )}
 
